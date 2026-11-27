@@ -2895,6 +2895,14 @@ body.bb-hdr-compact header{padding-top:8px;}
       <br><br>
       <b>Changes in this version:</b>
       <ul class="bb-changelog">
+          <li>&ldquo;Taller list&rdquo; no longer hides the search box (2026-11-27): the button hid every part of
+          the table pane except the grid and the pager, which took the gene search field and the
+          &ldquo;Paste list&rdquo; button with it, so in tall mode there was no way left to look up a locus tag.
+          It now keeps the four controls that get genes into the table &ndash; search, Paste list, the row count
+          and &ldquo;clear filters&rdquo; &ndash; and hides only the export and column controls and the legend. The
+          banner that appears when a cluster filter is narrowing the list also stays, since it is the only sign
+          that the list is filtered and it carries the button that clears it. The legend returns to whichever
+          state it was in before.</li>
           <li>Phase labels and the abundance tier described correctly (2026-11-27): a check of the code
           against this page found two descriptions that did not match what the tool does. The Table and its
           column filter report seven phase labels, because the attack window is split into Attachment
@@ -10702,7 +10710,18 @@ document.getElementById('tbl-page-input').addEventListener('change', (e)=>{ tblP
 document.getElementById('tbl-pagesize').addEventListener('change', (e)=>{ TBL_PAGE_SIZE = parseInt(e.target.value,10)||100; tblPage = 0; renderTable(); });
 document.getElementById('tbl-toolbar-toggle').addEventListener('click', ()=>{
   const main = document.getElementById('main-table'); const hide = main.dataset.tall !== '1'; main.dataset.tall = hide ? '1' : '0';
-  Array.from(main.children).forEach(c=>{ if(!c.classList.contains('tablewrap') && !c.classList.contains('tblpagination')) c.style.display = hide ? 'none' : ''; });
+  // This used to hide every child of the table pane except the grid and the pager, which took the
+  // search box and the "Paste list" button with it, leaving no way to look up a locus tag in tall
+  // mode. Keep the four controls that get genes into the table and hide only the rest.
+  const KEEP = ['tbl-search', 'tbl-batch-btn', 'tbl-count', 'tbl-reset-filters'];
+  const stash = (el)=>{ if(hide){ el.dataset.prevDisp = el.style.display; el.style.display = 'none'; }
+                        else { el.style.display = el.dataset.prevDisp || ''; delete el.dataset.prevDisp; } };
+  const tc = main.querySelector('.tablecontrols');
+  if(tc) Array.from(tc.children).forEach(c=>{ if(!KEEP.includes(c.id)) stash(c); });
+  // The legend is the tallest block, so it goes; its own toggle state is restored on the way back.
+  const leg = document.getElementById('tbl-legend-panel'); if(leg) stash(leg);
+  // The bin banner stays: it is the only sign that a cluster filter is narrowing the list, and it
+  // carries the button that clears it.
   document.getElementById('tbl-toolbar-toggle').innerHTML = hide ? '&#8645; show toolbar' : '&#8645; taller list';
 });
 document.getElementById('tbl-body').addEventListener('click', (e)=>{
@@ -13485,7 +13504,7 @@ function downloadPlotSVG(){
   // =====================================================================
   // BdelloBrowser v2 additions
   // =====================================================================
-  const BB_VERSION = '2.0', BB_BUILD_DATE = '2026-11-26';
+  const BB_VERSION = '2.0', BB_BUILD_DATE = '2026-11-27';
   // keep the Methodology -> Version block in sync with the constants above
   (function(){ document.querySelectorAll('.bb-ver').forEach(el=>el.textContent = BB_VERSION);
                document.querySelectorAll('.bb-build').forEach(el=>el.textContent = BB_BUILD_DATE); })();
