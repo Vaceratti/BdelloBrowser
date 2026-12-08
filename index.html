@@ -2947,12 +2947,13 @@ body.bb-hdr-compact header{padding-top:8px;}
 
     <div class="about-h2">Version</div>
     <div class="about-note" style="margin-bottom:14px;">
-      <b>Version:</b> <span class="bb-ver">2.0</span> &middot; <b>build date:</b> <span class="bb-build">2026-11-26</span>
+      <b>Version:</b> <span class="bb-ver">1.0</span> &middot; <b>build date:</b> <span class="bb-build">2026-12-08</span>
       <br><br>
       <b>Data fingerprint:</b> SHA-256 of the datasets embedded in this file. Two copies with the same fingerprint carry identical data. <button class="smallbtn" type="button" data-bb-fp="1" style="margin-left:6px;">compute</button> <span class="bb-fp"></span>
       <br><br>
       <b>Changes in this version:</b>
       <ul class="bb-changelog">
+            <li>Version 1.0 (2026-12-08): first public release, archived with the manuscript submitted to GENETICS. Data and functions are unchanged from the previous build; only the version label and build date changed.</li>
           <li>Literature links, second pass on Lai et al. (2025) (2026-11-27): the paper names about 100 loci, most of
           them only as members of up- or down-regulated lists whose values this tool already shows. Notes were added
           for the 23 loci it says something specific about: the &Delta;bd0314 &Delta;bd2269 double mutant; the two
@@ -13798,7 +13799,7 @@ function downloadPlotSVG(){
   // =====================================================================
   // BdelloBrowser v2 additions
   // =====================================================================
-  const BB_VERSION = '2.0', BB_BUILD_DATE = '2026-11-27';
+  const BB_VERSION = '1.0', BB_BUILD_DATE = '2026-12-08';
   // keep the Methodology -> Version block in sync with the constants above
   (function(){ document.querySelectorAll('.bb-ver').forEach(el=>el.textContent = BB_VERSION);
                document.querySelectorAll('.bb-build').forEach(el=>el.textContent = BB_BUILD_DATE); })();
