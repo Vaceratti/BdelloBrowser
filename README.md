@@ -1,35 +1,53 @@
 # BdelloBrowser
 
-Interactive multi-omics browser for *Bdellovibrio bacteriovorus* HD100 -
-genome, transcriptome, proteome, Tn-seq in a single static HTML file,
-no backend required.
+Interactive multi-omics browser for *Bdellovibrio bacteriovorus* HD100: genome, proteome,
+transcriptomes, genetics and literature in a single static HTML file, with no backend required.
 
-**Live version:** [https://<user>.github.io/<repo>/](https://vaceratti.github.io/BdelloBrowser/)
+**Live version:** https://vaceratti.github.io/BdelloBrowser/
 
 ## What it does
 
-Per-gene view combining:
-- Genome annotation (RefSeq GCF_000196175.1)
-- Proteome dynamics across the predatory cycle (Lai et al. 2025)
-- Secretome (Tyson et al. 2024)
-- Transcriptome dynamics in attack phase and growth phase (Karunker et al. 2013, incl. TSS/operons, sRNA)
-- Transcriptom dynamic across predatory cycle vs _K. pneumoniae_ (GEO: GSE112863)
-- Tn-seq fitness (Duncan et al. 2019)
-- c-di-GMP binding candidates (Rotem et al. 2015)
-- COG functional categories, UniProt/InterPro/AlphaFold/STRING/KEGG links
+One card per gene, covering all 3645 annotated loci, combining:
+
+- Genome annotation (RefSeq GCF_000196175.1) and the UniProt reference proteome UP000008080
+- Proteome dynamics across the predatory cycle, 11 timepoints, 2195 quantified proteins (Lai et al. 2025)
+- Secretome of killed but uninvaded prey, 440 proteins (Tyson et al. 2024)
+- Attack-phase and growth-phase transcriptome, with transcription start sites and small RNAs (Karunker et al. 2013)
+- Transcriptome across the predatory cycle on *Klebsiella pneumoniae* prey, reanalyzed here (GEO GSE112863, unpublished)
+- Five further published transcriptomes, each reanalyzed with one pipeline per data type
+  (Dwidar et al. 2015, 2017, 2021; Im et al. 2018; Lambert et al. 2010)
+- Tn-seq essentiality and predation fitness (Duncan et al. 2019)
+- Cyclic di-GMP binding candidates (Rotem et al. 2016)
+- Genome-scale metabolic model iCH457 (Herencias et al. 2020)
+- COG categories, Gene Ontology terms with evidence type, InterPro domains, AlphaFold models,
+  STRING networks, and links to UniProt, RefSeq and the PDB
+- A curated literature index of 657 publications, 94 of them curated at the gene level and linked
+  to 418 loci
+- Genome-wide views: a sortable table with per-column filters, volcano and scatter plots, a gene
+  basket, and precomputed gene set enrichment for every timepoint and contrast
 
 ## Usage
 
-Open `index.html` directly in a browser, or visit the live link above.
-Core data works offline; live UniProt/KEGG/STRING lookups need internet.
+Open `index.html` directly in a browser, or visit the live link above. No installation and no
+account are needed. All data are embedded in the file, so it works offline; only the live UniProt,
+STRING, AlphaFold and PDB lookups need an internet connection.
 
-## Data & citations
+## Data and citations
 
-Full citations for all integrated datasets are in the tool's own
-"About / Methodology" tab. Code is MIT-licensed. The RNA-seq dataset
-PRJNA1156087 is unpublished - please contact the author before reuse.
-Third-party datasets remain subject to their original publications' terms.
+Full citations for all integrated datasets are in the tool's own **Methodology** tab, which also
+documents the reanalysis pipelines, thresholds and known limitations.
 
-## Status
+The *K. pneumoniae* predation time course (GEO GSE112863) has no accompanying publication and is
+included with the permission of its depositor, Robert J. Mitchell (UNIST). Please contact him
+before reusing it. Third-party datasets remain subject to the terms of their original publications
+and must be cited individually.
 
-Research tool, actively developed alongside an ongoing publication.
+## License
+
+The code is released under the MIT License (see `LICENSE`). The MIT License covers the code only;
+the embedded third-party datasets keep the terms of their original sources.
+
+## How to cite
+
+If you use BdelloBrowser, please cite the archived release listed in `CITATION.cff`. A manuscript
+describing the resource is in preparation.

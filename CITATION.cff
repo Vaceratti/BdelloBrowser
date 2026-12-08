@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use BdelloBrowser, please cite it using the metadata below."
+title: "BdelloBrowser: an integrated multi-omics browser for the predatory bacterium Bdellovibrio bacteriovorus"
+type: software
+authors:
+  - family-names: Milcarz
+    given-names: Kornel
+    affiliation: "Department of Molecular Microbiology, Faculty of Biotechnology, University of Wrocław, Wrocław, Poland; Department of Microbiology, Hirszfeld Institute of Immunology and Experimental Therapy, Polish Academy of Sciences, Wrocław, Poland"
+  - family-names: Zakrzewska-Czerwińska
+    given-names: Jolanta
+    affiliation: "Department of Molecular Microbiology, Faculty of Biotechnology, University of Wrocław, Wrocław, Poland"
+license: MIT
+repository-code: "https://github.com/Vaceratti/BdelloBrowser"
+url: "https://vaceratti.github.io/BdelloBrowser/"
+keywords:
+  - Bdellovibrio bacteriovorus
+  - bacterial predation
+  - multi-omics
+  - proteomics
+  - transcriptomics
+  - knowledge base
