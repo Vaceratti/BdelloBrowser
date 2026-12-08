@@ -9,7 +9,7 @@ authors:
   - family-names: Zakrzewska-Czerwińska
     given-names: Jolanta
     affiliation: "Department of Molecular Microbiology, Faculty of Biotechnology, University of Wrocław, Wrocław, Poland"
-version: "1.0"
+version: "1.0.1"
 license: MIT
 repository-code: "https://github.com/Vaceratti/BdelloBrowser"
 url: "https://vaceratti.github.io/BdelloBrowser/"

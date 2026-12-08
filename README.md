@@ -42,6 +42,12 @@ included with the permission of its depositor, Robert J. Mitchell (UNIST). Pleas
 before reusing it. Third-party datasets remain subject to the terms of their original publications
 and must be cited individually.
 
+## Repository contents
+
+- `index.html` - the browser itself (version 1.0), with all data embedded
+- `analysis/` - scripts that reproduce the hydrolase case study of the manuscript (gene sets, statistics, Fig. 2)
+- `pipelines/` - the *K. pneumoniae* DESeq2 reanalysis and the precomputed gene set enrichment (fgsea) pipeline
+
 ## License
 
 The code is released under the MIT License (see `LICENSE`). The MIT License covers the code only;
