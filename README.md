@@ -5,6 +5,8 @@ transcriptomes, genetics and literature in a single static HTML file, with no ba
 
 **Live version:** https://vaceratti.github.io/BdelloBrowser/
 
+**Archived releases (Zenodo):** https://doi.org/10.5281/zenodo.24971704 (concept DOI, resolves to the latest version; each release also has its own version DOI)
+
 ## What it does
 
 One card per gene, covering all 3645 annotated loci, combining:
@@ -44,7 +46,7 @@ and must be cited individually.
 
 ## Repository contents
 
-- `index.html` - the browser itself (version 1.0), with all data embedded
+- `index.html` - the browser itself, with all data embedded (the version number is shown under Methodology → Version)
 - `analysis/` - scripts that reproduce the hydrolase case study of the manuscript (gene sets, statistics, Fig. 2)
 - `pipelines/` - the *K. pneumoniae* DESeq2 reanalysis and the precomputed gene set enrichment (fgsea) pipeline
 
@@ -55,5 +57,9 @@ the embedded third-party datasets keep the terms of their original sources.
 
 ## How to cite
 
-If you use BdelloBrowser, please cite the archived release listed in `CITATION.cff`. A manuscript
-describing the resource is in preparation.
+If you use BdelloBrowser, please cite the archived release (metadata in `CITATION.cff`):
+
+Milcarz K, Zakrzewska-Czerwińska J. 2026. BdelloBrowser: an integrated multi-omics browser for the
+predatory bacterium *Bdellovibrio bacteriovorus* [software]. Zenodo. https://doi.org/10.5281/zenodo.24971704
+
+A manuscript describing the resource has been submitted.
